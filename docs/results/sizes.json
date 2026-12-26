@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-26",
+ "twinsig": "0.1.0",
+ "cryptography": "51.0.1",
+ "python": "3.13.13",
+ "samples": 200,
+ "claims": {
+  "iss": "https://issuer.example",
+  "sub": "alice",
+  "aud": "api",
+  "iat": 1798275600,
+  "exp": 1798279200,
+  "jti": "3f1b6c2e-8a4d-4f0b-9c7a-2d5e1b9a6c40"
+ },
+ "cookie_limit": 4096,
+ "cookie_limit_source": "https://www.rfc-editor.org/rfc/rfc6265#section-6.1",
+ "rows": [
+  {
+   "alg": "ES256",
+   "token_min": 377,
+   "token_max": 377,
+   "jwks": 203
+  },
+  {
+   "alg": "ML-DSA-44",
+   "token_min": 3523,
+   "token_max": 3523,
+   "jwks": 1853
+  },
+  {
+   "alg": "ML-DSA-65",
+   "token_min": 4708,
+   "token_max": 4708,
+   "jwks": 2706
+  },
+  {
+   "alg": "ML-DSA-44-ES256",
+   "token_min": 3623,
+   "token_max": 3627,
+   "jwks": 1945
+  },
+  {
+   "alg": "ML-DSA-65-ES256",
+   "token_min": 4810,
+   "token_max": 4812,
+   "jwks": 2799
+  }
+ ]
+}

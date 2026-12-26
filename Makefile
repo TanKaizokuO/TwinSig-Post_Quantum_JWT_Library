@@ -1,6 +1,6 @@
 # Experimental. Not audited. Not for production use.
 
-.PHONY: setup vectors check interop attack matrix-setup matrix
+.PHONY: setup vectors check interop attack matrix-setup matrix demo sizes sizes-record interop-record
 
 # Needs the network. Everything after this runs offline.
 setup:
@@ -22,12 +22,27 @@ interop:
 	  --vectors tests/vectors/jose-pq-interop/mldsa-jose.json \
 	  --run ".venv/bin/python -I adapters/python/interop_adapter.py {vectors}"
 
+# The same run, with its counts written to docs/results/interop.json.
+interop-record:
+	uv run --locked --offline python -m scripts.interop_record
+
 # TARGET is twinsig (exit 0) or naive, a deliberately unsafe verifier that must fail.
 TARGET ?= twinsig
 attack:
 	uv run --locked --offline python -m attacks.runner $(TARGET)
 
-# The attack suite against four other libraries. Needs Go and Node 24 or later; nothing else does.
+# Strip the ML-DSA signature from two kinds of hybrid token and show who accepts the rest.
+demo:
+	uv run --locked --offline python -m scripts.demo
+
+# Measured token and JWKS bytes. `sizes-record` also rewrites docs/sizes.md and its result file.
+sizes:
+	uv run --locked --offline python -m scripts.sizes
+
+sizes-record:
+	uv run --locked --offline python -m scripts.sizes --write
+
+# The attack suite against four other libraries. Needs Go and a Node with ML-DSA; nothing else does.
 # `matrix-setup` needs the network once. `matrix` runs offline and writes docs/results/matrix.json.
 NODE ?= /usr/bin/node
 GO = GOTOOLCHAIN=go1.27.3 go

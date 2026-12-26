@@ -77,13 +77,14 @@ def _call(command: Sequence[str], text: str = "", timeout: float = TIMEOUT) -> t
 
 
 def _query(adapter: Adapter, flag: str) -> Any:
+    ended = "could not be started"
     try:
-        out, _ = _call((*adapter.command, flag))
+        out, ended = _call((*adapter.command, flag))
         return json.loads(out)
     except (OSError, ValueError) as error:
         raise RuntimeError(
-            f"the {adapter.name} adapter did not answer {flag}: run `make matrix-setup`, "
-            "then `make matrix`"
+            f"the {adapter.name} adapter did not answer {flag} ({ended}): run "
+            "`make matrix-setup`, then `make matrix`"
         ) from error
 
 
@@ -309,6 +310,31 @@ def render(data: dict[str, Any]) -> str:
         good = sum(v == "accept" for v in verdicts.values())
         lines.append(f"{way}: {good}/{len(verdicts)}")
     return "\n".join(lines)
+
+
+def summary_table(data: dict[str, Any]) -> str:
+    """The Markdown table in the README."""
+    targets = data["targets"]
+
+    def count(target: dict[str, Any], key: str, outcome: str) -> str:
+        ran = [c for c in target[key] if c["outcome"] != "not-applicable"]
+        return f"{sum(c['outcome'] == outcome for c in ran)}/{len(ran)}"
+
+    rows = [
+        ["", *(t["library"] for t in targets)],
+        ["---"] * (len(targets) + 1),
+        [
+            "version",
+            *(t["version"].replace("github.com/jwx-go/compsig/v4", "compsig") for t in targets),
+        ],
+        ["genuine tokens accepted", *(count(t, "controls", "accept") for t in targets)],
+        ["attack cases rejected", *(count(t, "cases", "reject") for t in targets)],
+        [
+            "attack cases not applicable",
+            *(str(sum(c["outcome"] == "not-applicable" for c in t["cases"])) for t in targets),
+        ],
+    ]
+    return "\n".join(f"| {' | '.join(row)} |" for row in rows)
 
 
 def main(argv: Sequence[str] | None = None, others: Sequence[Adapter] | None = None) -> int:

@@ -34,6 +34,13 @@ async function answer(request) {
 }
 
 if (process.argv[2] === '--info') {
+  // Without ML-DSA in the runtime, every answer would be about Node and not about the library.
+  try {
+    await crypto.subtle.generateKey('ML-DSA-44', false, ['sign', 'verify'])
+  } catch (error) {
+    console.error(`Node ${process.version} has no ML-DSA (${error.name}); set NODE to a newer one`)
+    process.exit(2)
+  }
   const manifest = new URL('./node_modules/jose/package.json', import.meta.url)
   console.log(
     JSON.stringify({

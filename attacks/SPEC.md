@@ -66,9 +66,12 @@ Notes:
 ## Other libraries
 
 ```sh
-make matrix-setup   # once, needs the network, Go and Node 24 or later
+make matrix-setup   # once, needs the network, Go and a Node with ML-DSA
 make matrix         # offline; writes docs/results/matrix.json
 ```
+
+Node is `/usr/bin/node` unless `NODE` says otherwise. It was run with Node 24.24.0; Node 22.23.3 has
+no ML-DSA, and the adapter refuses to start on it.
 
 `matrix.py` runs the same cases on TwinSig, jwcrypto, panva/jose, go-jose and jwx with `compsig`.
 Each other library sits behind a small program in `adapters/` that reads one request per line (token,

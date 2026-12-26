@@ -7,12 +7,14 @@ The plan is `../BUILD_PLAN.md` sections 3 and 6. Read the last entry of `docs/bu
 - `make setup`: dependencies and pinned test vectors (network, once).
 - `make check`: format, lint, `mypy --strict`, tests. Must pass offline before a phase is done.
 - `make interop`: the jose-pq-interop grader report for our adapter.
-- `make matrix-setup`, then `make matrix`: the attack suite on four other libraries (Go, Node 24+).
+- `make demo`, `make sizes`: offline. `make sizes-record` and `make interop-record` rewrite the result
+  files that the README quotes; update the README to match.
+- `make matrix-setup`, then `make matrix`: the attack suite on four other libraries (Go, a Node with ML-DSA).
 
 ## Layout
 - `src/twinsig/`: the library. `tests/`: tests; `tests/vectors/`: committed vectors and `SOURCES.md`.
 - `.vectors/`: downloaded vectors, ignored by git. `adapters/`: programs that drive JOSE libraries.
-- `attacks/`: attack suite (later phase). `docs/`: notes and the build log.
+- `attacks/`: attack suite and matrix. `docs/`: notes, results and the build log. `scripts/`: demo, sizes.
 
 ## Safety rules
 - Tests and demos connect only to servers they start themselves on `127.0.0.1`, port 0.

@@ -407,7 +407,7 @@
        "outcome": "reject",
        "reason": "bad_signature",
        "expected_reason": "bad_signature",
-       "why": "70 bytes is shorter than the ML-DSA signature (3309): refused on length before either check"
+       "why": "71 bytes is shorter than the ML-DSA signature (3309): refused on length before either check"
       },
       {
        "what": "ML-DSA-65-ES384: ML-DSA half only",
@@ -421,7 +421,7 @@
        "outcome": "reject",
        "reason": "bad_signature",
        "expected_reason": "bad_signature",
-       "why": "102 bytes is shorter than the ML-DSA signature (3309): refused on length before either check"
+       "why": "104 bytes is shorter than the ML-DSA signature (3309): refused on length before either check"
       },
       {
        "what": "ML-DSA-87-ES384: ML-DSA half only",
@@ -1786,7 +1786,7 @@
        "outcome": "not-applicable",
        "reason": "",
        "expected_reason": "bad_signature",
-       "why": "70 bytes is shorter than the ML-DSA signature (3309): refused on length before either check"
+       "why": "71 bytes is shorter than the ML-DSA signature (3309): refused on length before either check"
       },
       {
        "what": "ML-DSA-65-ES384: ML-DSA half only",
@@ -1800,7 +1800,7 @@
        "outcome": "not-applicable",
        "reason": "",
        "expected_reason": "bad_signature",
-       "why": "102 bytes is shorter than the ML-DSA signature (3309): refused on length before either check"
+       "why": "104 bytes is shorter than the ML-DSA signature (3309): refused on length before either check"
       },
       {
        "what": "ML-DSA-87-ES384: ML-DSA half only",
@@ -3165,7 +3165,7 @@
        "outcome": "not-applicable",
        "reason": "",
        "expected_reason": "bad_signature",
-       "why": "70 bytes is shorter than the ML-DSA signature (3309): refused on length before either check"
+       "why": "71 bytes is shorter than the ML-DSA signature (3309): refused on length before either check"
       },
       {
        "what": "ML-DSA-65-ES384: ML-DSA half only",
@@ -3179,7 +3179,7 @@
        "outcome": "not-applicable",
        "reason": "",
        "expected_reason": "bad_signature",
-       "why": "102 bytes is shorter than the ML-DSA signature (3309): refused on length before either check"
+       "why": "104 bytes is shorter than the ML-DSA signature (3309): refused on length before either check"
       },
       {
        "what": "ML-DSA-87-ES384: ML-DSA half only",
@@ -4544,7 +4544,7 @@
        "outcome": "not-applicable",
        "reason": "",
        "expected_reason": "bad_signature",
-       "why": "70 bytes is shorter than the ML-DSA signature (3309): refused on length before either check"
+       "why": "71 bytes is shorter than the ML-DSA signature (3309): refused on length before either check"
       },
       {
        "what": "ML-DSA-65-ES384: ML-DSA half only",
@@ -4558,7 +4558,7 @@
        "outcome": "not-applicable",
        "reason": "",
        "expected_reason": "bad_signature",
-       "why": "102 bytes is shorter than the ML-DSA signature (3309): refused on length before either check"
+       "why": "104 bytes is shorter than the ML-DSA signature (3309): refused on length before either check"
       },
       {
        "what": "ML-DSA-87-ES384: ML-DSA half only",
@@ -5921,9 +5921,9 @@
       {
        "what": "ML-DSA-65-ES256: traditional half only",
        "outcome": "reject",
-       "reason": "jwt.Parse: failed to parse token: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: compsig: signature length 70 shorter than ml-dsa minimum 3309\njws.Verify: signature #1 could not be verified with any of the keys",
+       "reason": "jwt.Parse: failed to parse token: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: compsig: signature length 71 shorter than ml-dsa minimum 3309\njws.Verify: signature #1 could not be verified with any of the keys",
        "expected_reason": "bad_signature",
-       "why": "70 bytes is shorter than the ML-DSA signature (3309): refused on length before either check"
+       "why": "71 bytes is shorter than the ML-DSA signature (3309): refused on length before either check"
       },
       {
        "what": "ML-DSA-65-ES384: ML-DSA half only",
@@ -5935,9 +5935,9 @@
       {
        "what": "ML-DSA-65-ES384: traditional half only",
        "outcome": "reject",
-       "reason": "jwt.Parse: failed to parse token: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: compsig: signature length 102 shorter than ml-dsa minimum 3309\njws.Verify: signature #1 could not be verified with any of the keys",
+       "reason": "jwt.Parse: failed to parse token: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: compsig: signature length 104 shorter than ml-dsa minimum 3309\njws.Verify: signature #1 could not be verified with any of the keys",
        "expected_reason": "bad_signature",
-       "why": "102 bytes is shorter than the ML-DSA signature (3309): refused on length before either check"
+       "why": "104 bytes is shorter than the ML-DSA signature (3309): refused on length before either check"
       },
       {
        "what": "ML-DSA-87-ES384: ML-DSA half only",
@@ -6221,7 +6221,7 @@
       {
        "what": "ML-DSA-65-ES384 signature presented under the issuer's ML-DSA-87-ES384 key",
        "outcome": "reject",
-       "reason": "jwt.Parse: failed to parse token: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: compsig: signature length 3412 shorter than ml-dsa minimum 4627\njws.Verify: signature #1 could not be verified with any of the keys",
+       "reason": "jwt.Parse: failed to parse token: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: compsig: signature length 3411 shorter than ml-dsa minimum 4627\njws.Verify: signature #1 could not be verified with any of the keys",
        "expected_reason": "bad_signature",
        "why": "another key, another label, another header"
       },
@@ -6242,7 +6242,7 @@
       {
        "what": "ML-DSA-87-ES384 signature presented under the issuer's ML-DSA-44-Ed25519 key",
        "outcome": "reject",
-       "reason": "jwt.Parse: failed to parse token: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: compsig: traditional signature length 2311 does not match expected 64 for ML-DSA-44-Ed25519\njws.Verify: signature #1 could not be verified with any of the keys",
+       "reason": "jwt.Parse: failed to parse token: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: compsig: traditional signature length 2309 does not match expected 64 for ML-DSA-44-Ed25519\njws.Verify: signature #1 could not be verified with any of the keys",
        "expected_reason": "bad_signature",
        "why": "another key, another label, another header"
       },
@@ -6390,14 +6390,14 @@
       {
        "what": "ML-DSA-65-ES256: one zero byte after the DER value",
        "outcome": "reject",
-       "reason": "jwt.Parse: failed to parse token: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: compsig: traditional signature length 73 exceeds maximum 72 for ML-DSA-65-ES256\njws.Verify: signature #1 could not be verified with any of the keys",
+       "reason": "jwt.Parse: failed to parse token: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: compsig: traditional verify: invalid ECDSA signature\njws.Verify: signature #1 could not be verified with any of the keys",
        "expected_reason": "bad_signature",
        "why": "the traditional half must be exactly one DER value"
       },
       {
        "what": "ML-DSA-65-ES256: a second DER value after the DER value",
        "outcome": "reject",
-       "reason": "jwt.Parse: failed to parse token: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: compsig: traditional signature length 144 exceeds maximum 72 for ML-DSA-65-ES256\njws.Verify: signature #1 could not be verified with any of the keys",
+       "reason": "jwt.Parse: failed to parse token: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: compsig: traditional signature length 142 exceeds maximum 72 for ML-DSA-65-ES256\njws.Verify: signature #1 could not be verified with any of the keys",
        "expected_reason": "bad_signature",
        "why": "the traditional half must be exactly one DER value"
       },
@@ -6411,21 +6411,21 @@
       {
        "what": "ML-DSA-65-ES384: a second DER value after the DER value",
        "outcome": "reject",
-       "reason": "jwt.Parse: failed to parse token: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: compsig: traditional signature length 206 exceeds maximum 104 for ML-DSA-65-ES384\njws.Verify: signature #1 could not be verified with any of the keys",
+       "reason": "jwt.Parse: failed to parse token: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: compsig: traditional signature length 204 exceeds maximum 104 for ML-DSA-65-ES384\njws.Verify: signature #1 could not be verified with any of the keys",
        "expected_reason": "bad_signature",
        "why": "the traditional half must be exactly one DER value"
       },
       {
        "what": "ML-DSA-87-ES384: one zero byte after the DER value",
        "outcome": "reject",
-       "reason": "jwt.Parse: failed to parse token: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: compsig: traditional signature length 105 exceeds maximum 104 for ML-DSA-87-ES384\njws.Verify: signature #1 could not be verified with any of the keys",
+       "reason": "jwt.Parse: failed to parse token: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: compsig: traditional verify: invalid ECDSA signature\njws.Verify: signature #1 could not be verified with any of the keys",
        "expected_reason": "bad_signature",
        "why": "the traditional half must be exactly one DER value"
       },
       {
        "what": "ML-DSA-87-ES384: a second DER value after the DER value",
        "outcome": "reject",
-       "reason": "jwt.Parse: failed to parse token: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: compsig: traditional signature length 208 exceeds maximum 104 for ML-DSA-87-ES384\njws.Verify: signature #1 could not be verified with any of the keys",
+       "reason": "jwt.Parse: failed to parse token: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: compsig: traditional signature length 204 exceeds maximum 104 for ML-DSA-87-ES384\njws.Verify: signature #1 could not be verified with any of the keys",
        "expected_reason": "bad_signature",
        "why": "the traditional half must be exactly one DER value"
       }
@@ -6537,14 +6537,14 @@
       {
        "what": "genuine ES256 token under require-hybrid",
        "outcome": "reject",
-       "reason": "jwt.Parse: failed to parse token: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: signature #1: key provider 0 failed: failed to find key with key ID \"fkytTNswIDiD9ftajU9XByNzFqjKKMcLVQs0d-Y4LAs\" in key set\njws.Verify: signature #1 could not be verified with any of the keys",
+       "reason": "jwt.Parse: failed to parse token: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: signature #1: key provider 0 failed: failed to find key with key ID \"jkQtv0beHdO3m23Tea_QER5BPrhX1cPKO4pWbHqxF7c\" in key set\njws.Verify: signature #1 could not be verified with any of the keys",
        "expected_reason": "alg_not_allowed",
        "why": "the application's policy decides which algorithms are acceptable"
       },
       {
        "what": "genuine ES256 token under pq-or-hybrid",
        "outcome": "reject",
-       "reason": "jwt.Parse: failed to parse token: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: signature #1: key provider 0 failed: failed to find key with key ID \"fkytTNswIDiD9ftajU9XByNzFqjKKMcLVQs0d-Y4LAs\" in key set\njws.Verify: signature #1 could not be verified with any of the keys",
+       "reason": "jwt.Parse: failed to parse token: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: signature #1: key provider 0 failed: failed to find key with key ID \"jkQtv0beHdO3m23Tea_QER5BPrhX1cPKO4pWbHqxF7c\" in key set\njws.Verify: signature #1 could not be verified with any of the keys",
        "expected_reason": "alg_not_allowed",
        "why": "the application's policy decides which algorithms are acceptable"
       }
@@ -6652,7 +6652,7 @@
       {
        "what": "the ES256 signature rewritten in compact form",
        "outcome": "reject",
-       "reason": "jwt.Parse: failed to parse token: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: signature #1: key provider 0 failed: failed to find key with key ID \"fkytTNswIDiD9ftajU9XByNzFqjKKMcLVQs0d-Y4LAs\" in key set\njws.Verify: signature #1 could not be verified with any of the keys",
+       "reason": "jwt.Parse: failed to parse token: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: signature #1: key provider 0 failed: failed to find key with key ID \"jkQtv0beHdO3m23Tea_QER5BPrhX1cPKO4pWbHqxF7c\" in key set\njws.Verify: signature #1 could not be verified with any of the keys",
        "expected_reason": "alg_not_allowed",
        "why": "nothing in it shows a signature is gone; only a policy that wants more refuses it"
       }

@@ -143,3 +143,27 @@ Deviations and decisions:
 - The matrix does not write its default file if another library accepts or crashes.
 - `attacks/runner.py` gained `Target.applies`, so that the matrix reuses the runner's rule that the
   worst attempt decides a case.
+
+## T6: demo, sizes and README (2026-12-26) — DONE
+
+Acceptance, run with `uv --offline` (no network is used; the machine's network was not cut):
+- `make demo`: exit 0. The unsafe verifier accepts both stripped forms; TwinSig rejects the stripped
+  two-signature token and the composite token with its ML-DSA half removed.
+- `make sizes`: exit 0. `make sizes-record` wrote `sizes.md` and `results/sizes.json`.
+- `make interop-record`: MUST 129/129, SHOULD 19/19, LEAKS 0, in `results/interop.json`.
+- `make check`: pass, 353 tests.
+
+Deviations and decisions:
+- `make sizes` only prints, so that it leaves the tree clean. `make sizes-record` writes the files.
+- `make interop-record` is new, so that the README's vector counts come from a committed file.
+- `tests/test_docs.py` fails if a table in the README differs from its result file. It does not check
+  dates, so that running `make matrix` again does not fail the checks.
+- A composite token varies by a few bytes because DER does, so each size is a minimum and maximum of
+  200 signatures.
+- In the demo, TwinSig rejects the stripped two-signature JSON token only because it reads the compact
+  form. Rewritten as compact, that token is a genuine ES256 token: `require-hybrid` refuses it and
+  `classical-allowed` accepts it. The demo and the README say so.
+- The cookie limit is RFC 6265 section 6.1, read on 2026-12-26. The draft's authors were read on the
+  datatracker the same day.
+- The Node adapter refuses to start on a Node without ML-DSA (22.23.3 here), where before it would
+  have looked like crashes of the library.

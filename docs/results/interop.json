@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-26",
+ "twinsig": "0.1.0",
+ "cryptography": "51.0.1",
+ "corpus": "1.1.0",
+ "must": {
+  "passed": 129,
+  "vectors": 129
+ },
+ "should": {
+  "passed": 19,
+  "vectors": 19
+ },
+ "leaks": 0
+}
