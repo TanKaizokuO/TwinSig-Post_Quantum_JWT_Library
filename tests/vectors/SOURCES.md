@@ -9,7 +9,10 @@ writes the file. Tests fail, and do not skip, when a file is missing.
 | [ietf-wg-jose/draft-ietf-jose-pq-composite-sigs](https://github.com/ietf-wg-jose/draft-ietf-jose-pq-composite-sigs), the five JOSE examples (draft -07) | `ba1b1f9660b428de954de5270fddf24d723b3aa9` | IETF contribution under BCP 78 and the IETF Trust terms. It is not clear whether test vectors are code components, so they are not committed. |
 | [CipherraAI/jose-pq-interop](https://github.com/CipherraAI/jose-pq-interop), corpus 1.1.0 (148 vectors) | `9ed1512dd3f1e4e54dd91d09463232e2c28f5b41` | Vectors are CC0-1.0 and committed with their `LICENSE`. The grader and reference verifier are Apache-2.0 and only downloaded. |
 
-The corpus includes the RFC 9964 Appendix A.1 examples (the `kat-*` vectors).
+The corpus includes the RFC 9964 Appendix A.1 examples (the `kat-*` vectors). The corpus publishes them under
+CC0-1.0 with the rest. The examples themselves come from the RFC, which the IETF Trust's terms cover
+(https://trustee.ietf.org/license-info). They are used here unchanged, as test data, and the MIT licence of
+this repository does not cover them.
 
 ## Files
 
