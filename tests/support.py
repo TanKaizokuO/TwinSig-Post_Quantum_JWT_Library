@@ -26,3 +26,13 @@ def vector_path(relative: str) -> Path:
 def corpus() -> dict[str, dict[str, Any]]:
     """The jose-pq-interop vectors by id."""
     return {v["id"]: v for v in json.loads(vector_path(CORPUS).read_text())["vectors"]}
+
+
+ML_DSA = ("ML-DSA-44", "ML-DSA-65", "ML-DSA-87")
+
+
+def non_canonical(text: str) -> str:
+    """The same bytes spelled with an unused bit set in the last base64url character."""
+    alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+    assert len(text) % 4 in (2, 3), "this length has no unused bits"
+    return text[:-1] + alphabet[alphabet.index(text[-1]) + 1]

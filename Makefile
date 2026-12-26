@@ -1,6 +1,6 @@
 # Experimental. Not audited. Not for production use.
 
-.PHONY: setup vectors check
+.PHONY: setup vectors check interop
 
 # Needs the network. Everything after this runs offline.
 setup:
@@ -15,3 +15,9 @@ check:
 	uv run --locked --offline ruff check .
 	uv run --locked --offline mypy
 	uv run --locked --offline pytest
+
+# The grader's own report for our adapter, with the MUST, SHOULD and leak counts.
+interop:
+	uv run --locked --offline python -I .vectors/jose-pq-interop/tools/grade.py \
+	  --vectors tests/vectors/jose-pq-interop/mldsa-jose.json \
+	  --run ".venv/bin/python -I adapters/python/interop_adapter.py {vectors}"
