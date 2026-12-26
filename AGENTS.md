@@ -7,6 +7,7 @@ The plan is `../BUILD_PLAN.md` sections 3 and 6. Read the last entry of `docs/bu
 - `make setup`: dependencies and pinned test vectors (network, once).
 - `make check`: format, lint, `mypy --strict`, tests. Must pass offline before a phase is done.
 - `make interop`: the jose-pq-interop grader report for our adapter.
+- `make matrix-setup`, then `make matrix`: the attack suite on four other libraries (Go, Node 24+).
 
 ## Layout
 - `src/twinsig/`: the library. `tests/`: tests; `tests/vectors/`: committed vectors and `SOURCES.md`.

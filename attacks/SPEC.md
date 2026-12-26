@@ -63,6 +63,36 @@ Notes:
 - I01 is information only and does not change the verdict. **Do not use a signature, or a hash of a
   token, as an identifier.** Use `jti`.
 
+## Other libraries
+
+```sh
+make matrix-setup   # once, needs the network, Go and Node 24 or later
+make matrix         # offline; writes docs/results/matrix.json
+```
+
+`matrix.py` runs the same cases on TwinSig, jwcrypto, panva/jose, go-jose and jwx with `compsig`.
+Each other library sits behind a small program in `adapters/` that reads one request per line (token,
+JWKS, issuer, audience, allowed algorithms) and answers `{id, outcome, detail}`. The adapters use
+the library's ordinary JWT verification and add no check of their own.
+
+- **Algorithm list.** Each attempt's policy, cut to what the library supports. jwx has no list on
+  `jwt.Parse`; it uses a key only under the key's own `alg`, so its adapter trusts only the keys
+  whose `alg` is allowed.
+- **Which cases.** A library without composite support runs A01, A02, A07, A13 and A15, and only
+  their attempts that end in a single-algorithm token. The rest are `not-applicable`.
+- **Key sets.** Three more controls (`M-<alg>`) check a genuine token against a JWKS that holds a
+  composite, an ML-DSA and an ES256 key. If a library refuses such a set as a whole, its adapter
+  reads it key by key and skips what the library cannot read (RFC 7517 section 5), and
+  `matrix.json` says so under `loads_mixed_jwks`. Without this, every attack that publishes a
+  composite key would be "rejected" for the wrong reason.
+- **Crashes.** An error the library documents is `reject`; any other exception or a Go panic is
+  `crash`. An adapter that stops before it answers is a `crash`, and is restarted for the rest.
+- **Publication.** If another library accepts or crashes on an attack, nothing is written to
+  `docs/results/`. The finding goes to the owner privately first.
+
+A rejection says that this library version, called this way, refused this token. Libraries often give
+one generic message for every failure, so `detail` does not always show which check refused it.
+
 ## The naive verifier
 
 `naive.py` is deliberately unsafe: it accepts a token if **any** signature in it is valid, and ignores

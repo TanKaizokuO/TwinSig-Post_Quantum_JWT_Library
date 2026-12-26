@@ -112,3 +112,34 @@ Deviations and decisions:
   genuine ES256 token, so `classical-allowed` would accept it; SPEC.md says so.
 - I01 (ECDSA malleability) is reported and does not change the verdict.
 - T5 needs the other libraries driven over JSON lines; `Attempt` is already plain data.
+
+## T5: adapters for other libraries (2026-12-26) — DONE
+
+Acceptance:
+- `make matrix`: exit 0, wrote `results/matrix.json` with 5 targets: TwinSig 0.1.0, jwcrypto 1.6.4,
+  panva/jose 6.3.1, go-jose v4.1.9 and jwx v4.8.0 with `compsig` v4.1.0. Positive controls: 12/12
+  for TwinSig and jwx, 6/6 for the other three. Every applicable attack was rejected, with no crash.
+- Composite interop with `compsig`, all five algorithms: TwinSig to jwx 5/5, jwx to TwinSig 5/5.
+- `make check`: pass, 344 tests. `make interop`: MUST 129/129, SHOULD 19/19, LEAKS 0.
+  `make attack TARGET=twinsig` passes; `TARGET=naive` fails as before.
+
+Versions used: Node v24.24.0 (`/usr/bin/node`, OpenSSL 3.5.10), Go 1.27.3, Python 3.13.13,
+cryptography 51.0.1. All four pins exist and were used unchanged.
+
+Deviations and decisions:
+- `make matrix-setup` is new: it is the only step of the matrix that needs the network.
+- The two Go programs share `adapters/go/protocol/`, which the plan's file list does not name.
+- jwx has no algorithm list on `jwt.Parse`. Its adapter passes it only the keys whose `alg` the
+  attempt's policy allows.
+- go-jose v4.1.9 does not load a key set that holds a composite key: one unknown key fails the whole
+  set. That fails closed and is not an attack result. The adapter then reads key by key, and
+  `matrix.json` records it (`loads_mixed_jwks: false`). Without this its A01, A02, A07 and A13
+  rejections would have meant nothing.
+- Added three `M-<alg>` controls: genuine tokens against that mixed key set.
+- A14 and A12 are not run on libraries without composite support, as the plan's list says. Only the
+  JWT APIs were tested, not the libraries' JSON serialization APIs.
+- jwcrypto reports most failures from a key set as `JWTMissingKey`, so its `detail` does not show
+  which check refused a token.
+- The matrix does not write its default file if another library accepts or crashes.
+- `attacks/runner.py` gained `Target.applies`, so that the matrix reuses the runner's rule that the
+  worst attempt decides a case.

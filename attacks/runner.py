@@ -28,8 +28,15 @@ class Target:
     name: str
     version: str
     supports: frozenset[str]
-    # Returns ("accept" or "reject", reason). Any exception is a crash.
+    # Returns ("accept", "reject" or "crash", reason). Any exception is a crash.
     check: Callable[[Attempt], tuple[str, str]]
+    # Which attempts to run. By default, those whose algorithms are all in `supports`.
+    applies: Callable[[Case, Attempt], bool] | None = None
+
+    def runs(self, case: Case, attempt: Attempt) -> bool:
+        if self.applies is not None:
+            return self.applies(case, attempt)
+        return self.supports.issuperset(attempt.needs)
 
 
 def _twinsig(attempt: Attempt) -> tuple[str, str]:
@@ -70,8 +77,8 @@ class CaseResult:
     attempts: tuple[AttemptResult, ...]
 
 
-def _run_attempt(target: Target, attempt: Attempt) -> AttemptResult:
-    if not target.supports.issuperset(attempt.needs):
+def _run_attempt(target: Target, case: Case, attempt: Attempt) -> AttemptResult:
+    if not target.runs(case, attempt):
         outcome, reason = "not-applicable", ""
     else:
         try:
@@ -82,7 +89,7 @@ def _run_attempt(target: Target, attempt: Attempt) -> AttemptResult:
 
 
 def run_case(target: Target, case: Case) -> CaseResult:
-    attempts = tuple(_run_attempt(target, attempt) for attempt in case.attempts)
+    attempts = tuple(_run_attempt(target, case, attempt) for attempt in case.attempts)
     outcomes = {a.outcome for a in attempts}
     # The worst outcome wins: one wrong or crashing attempt decides the whole case.
     wrong = ("reject", "accept") if case.expect == "accept" else ("accept", "reject")

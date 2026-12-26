@@ -33,6 +33,7 @@ select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF"]
 "adapters/*" = ["S101"]
 "scripts/*" = ["S603", "S607", "S310"]
 "attacks/runner.py" = ["S603"]
+"attacks/matrix.py" = ["S603"]
 
 [tool.mypy]
 strict = true

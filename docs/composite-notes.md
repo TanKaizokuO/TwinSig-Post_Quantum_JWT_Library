@@ -51,4 +51,9 @@ signature, the public key and the `kid` thumbprint match byte for byte, the priv
 derives that public key, and a fresh signature from it verifies. ML-DSA and ECDSA signing are
 randomised here, so only the Ed25519 half can be reproduced byte for byte, and it is.
 
-No other composite implementation has been tried yet. Interoperation with `compsig` is planned for T5.
+## Interoperation
+
+With jwx v4.8.0 and `compsig` v4.1.0 (Go 1.27.3), for all five algorithms, both ways: tokens signed
+by TwinSig verify there, and tokens signed there with fresh keys verify in TwinSig under
+`require-hybrid`. `make matrix` repeats this and records it in `results/matrix.json` under `interop`.
+That is one other implementation, and only compact JWTs.

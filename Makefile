@@ -1,6 +1,6 @@
 # Experimental. Not audited. Not for production use.
 
-.PHONY: setup vectors check interop attack
+.PHONY: setup vectors check interop attack matrix-setup matrix
 
 # Needs the network. Everything after this runs offline.
 setup:
@@ -26,3 +26,19 @@ interop:
 TARGET ?= twinsig
 attack:
 	uv run --locked --offline python -m attacks.runner $(TARGET)
+
+# The attack suite against four other libraries. Needs Go and Node 24 or later; nothing else does.
+# `matrix-setup` needs the network once. `matrix` runs offline and writes docs/results/matrix.json.
+NODE ?= /usr/bin/node
+GO = GOTOOLCHAIN=go1.27.3 go
+
+matrix-setup:
+	uv sync --locked --group targets
+	cd adapters/node && npm ci --ignore-scripts --no-audit --no-fund
+	cd adapters/go && $(GO) mod download
+
+matrix:
+	cd adapters/go && test -z "$$(gofmt -l .)"
+	cd adapters/go && GOPROXY=off GOFLAGS=-mod=readonly $(GO) vet ./...
+	cd adapters/go && GOPROXY=off GOFLAGS=-mod=readonly $(GO) build -o bin/ ./gojose ./jwx
+	NODE=$(NODE) uv run --locked --offline --group targets python -m attacks.matrix
