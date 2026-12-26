@@ -136,6 +136,13 @@ for protecting tokens already sent.
 This follows a draft that can change, is not audited, and handles no key storage, revocation or
 replay. The full list: [docs/limitations.md](docs/limitations.md).
 
+## Future work
+
+- **Security audit.** Get an independent review of the library, its verifier policy and the attack suite.
+  Nobody outside the project has audited them.
+- **Follow the composite draft.** TwinSig implements `draft-ietf-jose-pq-composite-sigs-07`. Track later
+  revisions and the final RFC, and update names, encodings and test vectors when they change.
+
 ## Credits
 
 - [jose-pq-interop](https://github.com/CipherraAI/jose-pq-interop): the ML-DSA corpus (CC0) and grader.
