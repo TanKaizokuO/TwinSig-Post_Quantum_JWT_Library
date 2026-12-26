@@ -1,7 +1,8 @@
-"""JWS compact serialization (RFC 7515) with AKP keys: ML-DSA (RFC 9964) and composite.
+"""JWS compact serialization (RFC 7515) with keys bound to one `alg`.
 
-The key does the signing and verifying, so both families go through the same checks.
-No claims are checked here: the payload is returned as bytes.
+That is ML-DSA (RFC 9964), composite, and the ES256 keys of `twinsig.es256`. The key does the
+signing and verifying, so every family goes through the same checks.
+No claims are checked here: the payload is returned as bytes. See `twinsig.jwt` for claims.
 """
 
 import json
@@ -42,6 +43,25 @@ def _decode(segment: str) -> bytes:
         raise InvalidToken(Reason.BAD_ENCODING, "segment is not canonical base64url") from None
 
 
+def parse_header(token: str) -> tuple[dict[str, Any], tuple[str, str, str]]:
+    """Split a compact JWS and parse its protected header. **Nothing is verified.**"""
+    if not isinstance(token, str):
+        raise InvalidToken(Reason.MALFORMED, "token is not a string")
+    if len(token) > MAX_TOKEN_LENGTH:
+        raise InvalidToken(Reason.TOO_LARGE, "token exceeds the size limit")
+    segments = token.split(".")
+    if len(segments) != 3:
+        raise InvalidToken(Reason.MALFORMED, "not a compact JWS")
+
+    try:
+        header = loads_object(_decode(segments[0]))
+    except ValueError:
+        raise InvalidToken(Reason.BAD_JSON, "header is not a strict JSON object") from None
+    if not isinstance(header.get("alg"), str):
+        raise InvalidToken(Reason.MALFORMED, "header has no alg")
+    return header, (segments[0], segments[1], segments[2])
+
+
 def verify(
     token: str, key: PublicKey, *, allowed_algs: Collection[str] | None = None
 ) -> VerifiedJws:
@@ -51,22 +71,8 @@ def verify(
     """
     if isinstance(allowed_algs, str):
         raise TypeError("allowed_algs must be a collection of names, not a string")
-    if not isinstance(token, str):
-        raise InvalidToken(Reason.MALFORMED, "token is not a string")
-    if len(token) > MAX_TOKEN_LENGTH:
-        raise InvalidToken(Reason.TOO_LARGE, "token exceeds the size limit")
-    segments = token.split(".")
-    if len(segments) != 3:
-        raise InvalidToken(Reason.MALFORMED, "not a compact JWS")
-    encoded_header, encoded_payload, encoded_signature = segments
-
-    try:
-        header = loads_object(_decode(encoded_header))
-    except ValueError:
-        raise InvalidToken(Reason.BAD_JSON, "header is not a strict JSON object") from None
-    alg = header.get("alg")
-    if not isinstance(alg, str):
-        raise InvalidToken(Reason.MALFORMED, "header has no alg")
+    header, (encoded_header, encoded_payload, encoded_signature) = parse_header(token)
+    alg = header["alg"]
     if allowed_algs is not None and alg not in allowed_algs:
         raise InvalidToken(Reason.ALG_NOT_ALLOWED, "alg is not allowed")
     if alg != key.alg:

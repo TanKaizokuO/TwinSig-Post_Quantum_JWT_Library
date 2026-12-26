@@ -7,6 +7,9 @@ license = "MIT"
 requires-python = ">=3.13"
 dependencies = ["cryptography>=51,<52"]
 
+[project.scripts]
+twinsig = "twinsig.__main__:main"
+
 [dependency-groups]
 dev = ["mypy>=1.18", "pytest>=9", "ruff>=0.14"]
 targets = ["jwcrypto==1.6.4"]

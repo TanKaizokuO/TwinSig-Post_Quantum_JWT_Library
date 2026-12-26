@@ -57,3 +57,30 @@ Deviations and decisions:
   arithmetically; see `composite-notes.md`. TwinSig does not force low-S when it signs or verifies.
 - Removed `addopts = "-q"` from `pyproject.toml`: it cancelled `-v`, so the acceptance command did not
   name the vectors.
+
+## T3: JWT claims, JWKS and verifier policy (2026-12-26) — DONE
+
+Acceptance:
+- `uv run pytest tests/test_policy.py -v`: 124 passed.
+- CLI round trip in a temporary folder with `ML-DSA-65-ES256`: `keygen`, `sign`, `verify` and
+  `inspect` exit 0; `key.priv.json` has mode 600; a wrong `--aud` exits 1 and leaving out
+  `--enable-draft` exits 2.
+- `make check`: pass, 319 tests. `make interop`: MUST 129/129, SHOULD 19/19, LEAKS 0.
+- Checked that the tests can fail: on a copy without the Verifier's policy check and allow list, the
+  five "policy before any signature work" cases failed.
+
+Deviations and decisions:
+- ES256 is in its own module, `es256.py`. `jwk.py` is unchanged and still takes `AKP` only.
+- An EC P-256 key without `alg` is read as ES256. Any other `alg` is refused.
+- `require-hybrid` without `enable_draft` raises `InvalidKey(draft_not_enabled)` when the `Verifier`
+  is built. So does an unknown draft name, under any policy.
+- JWKS: a key that is unknown, incomplete or invalid is skipped, as RFC 7517 section 5 advises. That
+  includes a key published with its private member, and a key without `kid`. Two usable keys with one
+  `kid` fail when the `Verifier` is built.
+- Claims: `exp` is expired when `now >= exp + leeway`. `iat` must be a number if present. `typ`,
+  `sub` and `jti` are not checked; replay protection is left to the application.
+- `mldsa_jws.parse_header` is split out of `verify` so that the policy check and `inspect` use the
+  same strict parsing.
+- CLI exit codes: 0 success, 1 token rejected, 2 usage, file or key error. `keygen` refuses to
+  overwrite either file.
+- More files than the plan's guide of 10, mostly tests.

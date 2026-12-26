@@ -15,6 +15,15 @@ class Reason(StrEnum):
     ALG_MISMATCH = "alg_mismatch"
     UNSUPPORTED_HEADER = "unsupported_header"
     BAD_SIGNATURE = "bad_signature"
+    MISSING_KID = "missing_kid"
+    UNKNOWN_KID = "unknown_kid"
+    # claims
+    MISSING_CLAIM = "missing_claim"
+    BAD_CLAIM = "bad_claim"
+    EXPIRED = "expired"
+    NOT_YET_VALID = "not_yet_valid"
+    WRONG_ISSUER = "wrong_issuer"
+    WRONG_AUDIENCE = "wrong_audience"
     # keys
     BAD_KEY_TYPE = "bad_key_type"
     UNSUPPORTED_ALG = "unsupported_alg"
@@ -24,6 +33,7 @@ class Reason(StrEnum):
     PRIVATE_IN_PUBLIC = "private_in_public"
     KEY_MISMATCH = "key_mismatch"
     KEY_USE = "key_use"
+    DUPLICATE_KID = "duplicate_kid"
 
 
 class TwinSigError(Exception):
