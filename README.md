@@ -149,3 +149,5 @@ replay. The full list: [docs/limitations.md](docs/limitations.md).
 ## License
 
 [MIT](LICENSE). The vendored corpus keeps its own licence ([sources](tests/vectors/SOURCES.md)).
+
+More of my projects: [github.com/TanKaizokuO](https://github.com/TanKaizokuO)
