@@ -1,0 +1,43 @@
+[project]
+name = "twinsig"
+version = "0.1.0"
+description = "Hybrid post-quantum JWTs (ML-DSA and composite ML-DSA + ECDSA) with a signature-stripping attack suite. Experimental, not audited"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.13"
+dependencies = ["cryptography>=51,<52"]
+
+[dependency-groups]
+dev = ["mypy>=1.18", "pytest>=9", "ruff>=0.14"]
+targets = ["jwcrypto==1.6.4"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/twinsig"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["tests/vectors"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+"adapters/*" = ["S101"]
+"scripts/*" = ["S603", "S607", "S310"]
+"attacks/runner.py" = ["S603"]
+
+[tool.mypy]
+strict = true
+python_version = "3.13"
+packages = ["twinsig"]
+mypy_path = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

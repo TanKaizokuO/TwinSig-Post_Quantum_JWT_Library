@@ -1,0 +1,76 @@
+{
+ "files": [
+  {
+   "path": ".vectors/draft-07/ML-DSA-44-ES256.jose.json",
+   "url": "https://raw.githubusercontent.com/ietf-wg-jose/draft-ietf-jose-pq-composite-sigs/ba1b1f9660b428de954de5270fddf24d723b3aa9/examples/jose/examples/ML-DSA-44-ES256.jose.json",
+   "commit": "ba1b1f9660b428de954de5270fddf24d723b3aa9",
+   "licence": "IETF contribution, BCP 78 and IETF Trust terms; not committed",
+   "sha256": "69c081c0d3ff3ed304a31f2d7a0253c5293f517029f033c76394e9a256f143c9",
+   "vendored": false
+  },
+  {
+   "path": ".vectors/draft-07/ML-DSA-65-ES256.jose.json",
+   "url": "https://raw.githubusercontent.com/ietf-wg-jose/draft-ietf-jose-pq-composite-sigs/ba1b1f9660b428de954de5270fddf24d723b3aa9/examples/jose/examples/ML-DSA-65-ES256.jose.json",
+   "commit": "ba1b1f9660b428de954de5270fddf24d723b3aa9",
+   "licence": "IETF contribution, BCP 78 and IETF Trust terms; not committed",
+   "sha256": "4d9ec256fec734970032b767e67c2dbcc78eb42cc27e591f2c24df55df1267e1",
+   "vendored": false
+  },
+  {
+   "path": ".vectors/draft-07/ML-DSA-65-ES384.jose.json",
+   "url": "https://raw.githubusercontent.com/ietf-wg-jose/draft-ietf-jose-pq-composite-sigs/ba1b1f9660b428de954de5270fddf24d723b3aa9/examples/jose/examples/ML-DSA-65-ES384.jose.json",
+   "commit": "ba1b1f9660b428de954de5270fddf24d723b3aa9",
+   "licence": "IETF contribution, BCP 78 and IETF Trust terms; not committed",
+   "sha256": "4aea0a4513d7a2d80dba5c75791bafefdd011ecc9de2ccb591ebb1d15119ee75",
+   "vendored": false
+  },
+  {
+   "path": ".vectors/draft-07/ML-DSA-87-ES384.jose.json",
+   "url": "https://raw.githubusercontent.com/ietf-wg-jose/draft-ietf-jose-pq-composite-sigs/ba1b1f9660b428de954de5270fddf24d723b3aa9/examples/jose/examples/ML-DSA-87-ES384.jose.json",
+   "commit": "ba1b1f9660b428de954de5270fddf24d723b3aa9",
+   "licence": "IETF contribution, BCP 78 and IETF Trust terms; not committed",
+   "sha256": "aa3142812ef6bef9b84cdae874435df4070e3e9b5b7be2216c647e243d8351df",
+   "vendored": false
+  },
+  {
+   "path": ".vectors/draft-07/ML-DSA-44-Ed25519.jose.json",
+   "url": "https://raw.githubusercontent.com/ietf-wg-jose/draft-ietf-jose-pq-composite-sigs/ba1b1f9660b428de954de5270fddf24d723b3aa9/examples/jose/examples/ML-DSA-44-Ed25519.jose.json",
+   "commit": "ba1b1f9660b428de954de5270fddf24d723b3aa9",
+   "licence": "IETF contribution, BCP 78 and IETF Trust terms; not committed",
+   "sha256": "40bff42126308caeca93a1bf2bf78cf8c82d5af8a8b4f33ff6d90bbb94b06af6",
+   "vendored": false
+  },
+  {
+   "path": "tests/vectors/jose-pq-interop/mldsa-jose.json",
+   "url": "https://raw.githubusercontent.com/CipherraAI/jose-pq-interop/9ed1512dd3f1e4e54dd91d09463232e2c28f5b41/vectors/mldsa-jose.json",
+   "commit": "9ed1512dd3f1e4e54dd91d09463232e2c28f5b41",
+   "licence": "CC0-1.0",
+   "sha256": "cd428782432d55318cb484c7242a842b87051f053038372cdf75f8bbf72952e6",
+   "vendored": true
+  },
+  {
+   "path": "tests/vectors/jose-pq-interop/LICENSE",
+   "url": "https://raw.githubusercontent.com/CipherraAI/jose-pq-interop/9ed1512dd3f1e4e54dd91d09463232e2c28f5b41/vectors/LICENSE",
+   "commit": "9ed1512dd3f1e4e54dd91d09463232e2c28f5b41",
+   "licence": "CC0-1.0",
+   "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+   "vendored": true
+  },
+  {
+   "path": ".vectors/jose-pq-interop/tools/grade.py",
+   "url": "https://raw.githubusercontent.com/CipherraAI/jose-pq-interop/9ed1512dd3f1e4e54dd91d09463232e2c28f5b41/tools/grade.py",
+   "commit": "9ed1512dd3f1e4e54dd91d09463232e2c28f5b41",
+   "licence": "Apache-2.0; not committed",
+   "sha256": "3e955666c438639bfbfd0d6a0dab9c1cc8779eb5b1ff19cf86c2002be6835053",
+   "vendored": false
+  },
+  {
+   "path": ".vectors/jose-pq-interop/reference/jpi_ref.py",
+   "url": "https://raw.githubusercontent.com/CipherraAI/jose-pq-interop/9ed1512dd3f1e4e54dd91d09463232e2c28f5b41/reference/jpi_ref.py",
+   "commit": "9ed1512dd3f1e4e54dd91d09463232e2c28f5b41",
+   "licence": "Apache-2.0; not committed",
+   "sha256": "ceb33edd6060cb26d0f0927466bd653c46f525da36a431ef2bf69f822773a2fc",
+   "vendored": false
+  }
+ ]
+}
