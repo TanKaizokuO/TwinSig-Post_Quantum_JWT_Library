@@ -3,8 +3,8 @@
 Experimental. Not audited. Not for production use.
 
 A small Python library for JSON Web Tokens signed with ML-DSA (RFC 9964) and with composite
-ML-DSA + ECDSA or Ed25519 (`draft-ietf-jose-pq-composite-sigs-07`, RFC 10073). An attack suite will
-follow.
+ML-DSA + ECDSA or Ed25519 (`draft-ietf-jose-pq-composite-sigs-07`, RFC 10073), with an
+[attack suite](attacks/SPEC.md) that shows why both signatures must be checked.
 
 ```sh
 make setup   # once, needs the network: dependencies and pinned test vectors
@@ -48,3 +48,13 @@ uv run twinsig inspect < token.txt         # decodes only, verifies nothing
 `keygen` writes the private key with mode 0600 and never overwrites a file. Do not use a composite
 component key anywhere else, and do not use a signature as a token identifier
 ([notes](docs/composite-notes.md)).
+
+## Attack suite
+
+```sh
+make attack TARGET=twinsig   # every case is rejected
+make attack TARGET=naive     # a deliberately unsafe "any signature will do" verifier fails
+```
+
+Fifteen attacks, each naming the clause it tests, with a positive control for each of the nine
+algorithms. Details and the meaning of each outcome: [attacks/SPEC.md](attacks/SPEC.md).

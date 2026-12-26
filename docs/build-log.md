@@ -84,3 +84,31 @@ Deviations and decisions:
 - CLI exit codes: 0 success, 1 token rejected, 2 usage, file or key error. `keygen` refuses to
   overwrite either file.
 - More files than the plan's guide of 10, mostly tests.
+
+## T4: attack suite (2026-12-26) — DONE
+
+Acceptance, twinsig 0.1.0, cryptography 51.0.1, Python 3.13.13:
+- `make attack TARGET=twinsig`: exit 0. 9/9 positive controls accepted; A01 to A15 rejected, each
+  attempt for the reason the suite expects.
+- `make attack TARGET=naive`: the runner exits 1 and `make` reports `Error 1`. `make` itself then
+  exits 2, as GNU make does for any failed recipe. 9/9 controls accepted; A03, A04, A05, A07, A08,
+  A09, A10, A12, A14 and A15 accepted.
+- `make check`: pass, 332 tests. `make interop`: MUST 129/129, SHOULD 19/19, LEAKS 0.
+- Checked that the suite can fail on TwinSig itself. On copies of the library: accepting either half
+  (A03, A04, A05, A08, A09, A10 fail), also accepting base64url(M') (A11), no header and key `alg`
+  comparison (A07), no `crit` check (A15), and a policy that allows everything (A12, A14).
+- The built wheel holds `src/twinsig` only, so no attack code is installed.
+
+TwinSig failed no case, so the library did not change in this phase.
+
+Clause numbers were read in the published RFCs and draft -07. None is left unconfirmed. The A11
+history comes from the release notes of `compsig` v4.1.0, not from running it.
+
+Deviations and decisions:
+- Added `attacks/__init__.py`. Cases cite RFC 8725 and RFC 7518 as well as the plan's five sources.
+- A case is made of attempts, and one accepted or crashing attempt fails it. Each attempt names the
+  algorithms it needs, the policy it runs and TwinSig's expected reason.
+- A14 includes the stripped signature rewritten in compact form under `require-hybrid`. It is a
+  genuine ES256 token, so `classical-allowed` would accept it; SPEC.md says so.
+- I01 (ECDSA malleability) is reported and does not change the verdict.
+- T5 needs the other libraries driven over JSON lines; `Attempt` is already plain data.

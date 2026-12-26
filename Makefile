@@ -1,6 +1,6 @@
 # Experimental. Not audited. Not for production use.
 
-.PHONY: setup vectors check interop
+.PHONY: setup vectors check interop attack
 
 # Needs the network. Everything after this runs offline.
 setup:
@@ -21,3 +21,8 @@ interop:
 	uv run --locked --offline python -I .vectors/jose-pq-interop/tools/grade.py \
 	  --vectors tests/vectors/jose-pq-interop/mldsa-jose.json \
 	  --run ".venv/bin/python -I adapters/python/interop_adapter.py {vectors}"
+
+# TARGET is twinsig (exit 0) or naive, a deliberately unsafe verifier that must fail.
+TARGET ?= twinsig
+attack:
+	uv run --locked --offline python -m attacks.runner $(TARGET)
