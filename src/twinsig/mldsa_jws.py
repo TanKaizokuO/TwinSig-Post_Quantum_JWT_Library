@@ -1,5 +1,6 @@
-"""JWS compact serialization (RFC 7515) with ML-DSA keys (RFC 9964).
+"""JWS compact serialization (RFC 7515) with AKP keys: ML-DSA (RFC 9964) and composite.
 
+The key does the signing and verifying, so both families go through the same checks.
 No claims are checked here: the payload is returned as bytes.
 """
 
